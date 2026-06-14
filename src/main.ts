@@ -1,3 +1,4 @@
+import './app.css';
 import { mount } from 'svelte';
 import KcPage from './kc.gen.svelte';
 import Spinner from './Spinner.svelte';

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Template from '@keycloakify/svelte/login/Template.svelte';
+  import Template from './Template.svelte';
   import UserProfileFormFields from '@keycloakify/svelte/login/components/UserProfileFormFields.svelte';
   import type { KcContext } from 'keycloakify/login/KcContext';
   import type { ClassKey } from 'keycloakify/login/lib/kcClsx';
@@ -18,6 +18,10 @@
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const page = async (): Promise<{ default?: Component<any> }> => {
     switch (kcContext.pageId) {
+      case 'login.ftl':
+        return import('./pages/Login.svelte');
+      case 'register.ftl':
+        return import('./pages/Register.svelte');
       default:
         return import('@keycloakify/svelte/login/DefaultPage.svelte');
     }
@@ -31,7 +35,7 @@
     {classes}
     {Template}
     {UserProfileFormFields}
-    doUseDefaultCss={true}
+    doUseDefaultCss={false}
     {doMakeUserConfirmPassword}
   ></Page>
 {/await}
