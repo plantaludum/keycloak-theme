@@ -9,7 +9,6 @@
   import RotateCcwIcon from '@lucide/svelte/icons/rotate-ccw';
   import CircleCheckIcon from '@lucide/svelte/icons/circle-check';
   import CircleXIcon from '@lucide/svelte/icons/circle-x';
-  import Asterisk from '@lucide/svelte/icons/asterisk';
   import TriangleAlertIcon from '@lucide/svelte/icons/triangle-alert';
   import InfoIcon from '@lucide/svelte/icons/info';
   import * as Card from '$lib/components/ui/card/index.js';
