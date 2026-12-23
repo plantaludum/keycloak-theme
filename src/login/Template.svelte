@@ -5,6 +5,8 @@
   import { kcSanitize } from 'keycloakify/lib/kcSanitize';
   import { onMount, untrack } from 'svelte';
   import GlobeIcon from '@lucide/svelte/icons/globe';
+  import MoonIcon from '@lucide/svelte/icons/moon';
+  import SunIcon from '@lucide/svelte/icons/sun';
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
   import RotateCcwIcon from '@lucide/svelte/icons/rotate-ccw';
   import CircleCheckIcon from '@lucide/svelte/icons/circle-check';
@@ -14,7 +16,8 @@
   import * as Card from '$lib/components/ui/card/index.js';
   import * as Alert from '$lib/components/ui/alert/index.js';
   import * as DropdownMenu from '$lib/components/ui/dropdown-menu/index.js';
-  import { buttonVariants } from '$lib/components/ui/button/index.js';
+  import { Button, buttonVariants } from '$lib/components/ui/button/index.js';
+  import { colorScheme } from './color-scheme.svelte';
   import type { I18n } from './i18n';
   import type { KcContext } from './KcContext';
 
@@ -37,6 +40,10 @@
 
   const { realm, auth, url, message, isAppInitiatedAction } = $derived(kcContext);
 
+  const colorSchemeLabel = $derived(
+    msgStr(colorScheme.current === 'dark' ? 'switchToLightColors' : 'switchToDarkColors'),
+  );
+
   const showAttemptedUsername = $derived(auth !== undefined && auth.showUsername && !auth.showResetCredentials);
 
   onMount(() => {
@@ -56,15 +63,22 @@
 
 {#snippet pageTitle()}
   {#if !showAttemptedUsername}
-    <Card.Title id="kc-page-title">
+    <Card.Title
+      id="kc-page-title"
+      role="heading"
+      aria-level={1}
+    >
       {@render headerNode?.()}
     </Card.Title>
   {:else}
     <div
       id="kc-username"
-      class="flex items-center justify-center gap-2 text-sm"
+      class="flex min-w-0 items-center justify-center gap-2 text-sm"
     >
-      <span id="kc-attempted-username">{auth?.attemptedUsername}</span>
+      <span
+        id="kc-attempted-username"
+        class="min-w-0 break-all">{auth?.attemptedUsername}</span
+      >
       <a
         id="reset-login"
         href={url.loginRestartFlowUrl}
@@ -95,8 +109,8 @@
 
       <Card.Root class="rounded-none ring-0 sm:rounded-xl sm:ring-1">
         <Card.Header>
-          {#if enabledLanguages.length > 1}
-            <Card.Action>
+          <Card.Action class="flex items-center gap-1">
+            {#if enabledLanguages.length > 1}
               <DropdownMenu.Root>
                 <DropdownMenu.Trigger
                   id="kc-current-locale-link"
@@ -128,8 +142,25 @@
                   {/each}
                 </DropdownMenu.Content>
               </DropdownMenu.Root>
-            </Card.Action>
-          {/if}
+            {/if}
+            <!-- tabindex 1 keeps the button next to the language menu in the tab order: several
+                 pages number their fields from 2. -->
+            <Button
+              id="kc-color-scheme"
+              variant="ghost"
+              size="icon-sm"
+              tabindex={1}
+              aria-label={colorSchemeLabel}
+              title={colorSchemeLabel}
+              onclick={() => colorScheme.toggle()}
+            >
+              {#if colorScheme.current === 'dark'}
+                <SunIcon aria-hidden="true" />
+              {:else}
+                <MoonIcon aria-hidden="true" />
+              {/if}
+            </Button>
+          </Card.Action>
 
           {#if displayRequiredFields}
             {@render pageTitle()}

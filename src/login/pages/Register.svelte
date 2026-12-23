@@ -1,8 +1,9 @@
 <script lang="ts">
   import type { UserProfileFormFieldsProps } from '@keycloakify/svelte/login/components/UserProfileFormFieldsProps';
+  import { describeFieldsByTheirErrors } from '../field-errors';
   import type { PageProps } from '@keycloakify/svelte/login/pages/PageProps';
   import { useState } from '@keycloakify/svelte/tools/useState';
-  import { getKcClsx, type ClassKey } from 'keycloakify/login/lib/kcClsx';
+  import { getKcClsx } from 'keycloakify/login/lib/kcClsx';
   import type { Component } from 'svelte';
   import * as Field from '$lib/components/ui/field/index.js';
   import { Button } from '$lib/components/ui/button/index.js';
@@ -18,36 +19,10 @@
   const { kcContext, i18n, doUseDefaultCss, Template, classes, UserProfileFormFields, doMakeUserConfirmPassword } =
     $derived(props);
 
-  // Map Keycloak's class keys to shadcn/Tailwind classes so the dynamic
-  // UserProfileFormFields render consistently with the rest of the theme.
-  const inputClass =
-    'dark:bg-input/30 border-input focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 disabled:bg-input/50 dark:disabled:bg-input/80 h-8 rounded-lg border bg-transparent px-2.5 py-1 text-base transition-colors focus-visible:ring-3 aria-invalid:ring-3 md:text-sm text-foreground placeholder:text-muted-foreground w-full min-w-0 outline-none disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50';
-
-  const shadcnClasses: { [key in ClassKey]?: string } = {
-    kcFormGroupClass: 'flex flex-col gap-2',
-    kcLabelWrapperClass: 'flex items-center gap-1 text-sm leading-none font-medium',
-    kcLabelClass: 'text-sm leading-none font-medium',
-    kcInputWrapperClass: 'flex flex-col gap-1.5',
-    kcInputClass: inputClass,
-    kcInputErrorMessageClass: 'text-destructive text-sm',
-    kcInputHelperTextBeforeClass: 'text-muted-foreground text-sm',
-    kcInputHelperTextAfterClass: 'text-muted-foreground text-sm',
-    kcInputGroup: 'relative flex items-center',
-    kcFormPasswordVisibilityButtonClass:
-      'text-muted-foreground absolute inset-y-0 right-0 inline-flex items-center px-2',
-    kcCheckboxInputClass: 'accent-primary size-4',
-    kcInputClassCheckbox: 'flex items-center gap-2',
-    kcInputClassCheckboxInput: 'accent-primary size-4',
-    kcInputClassCheckboxLabel: 'text-sm',
-    kcInputClassRadio: 'flex items-center gap-2',
-    kcInputClassRadioInput: 'accent-primary size-4',
-    kcInputClassRadioLabel: 'text-sm',
-  };
-
   const { kcClsx } = $derived(
     getKcClsx({
       doUseDefaultCss,
-      classes: { ...shadcnClasses, ...classes },
+      classes,
     }),
   );
 
@@ -106,6 +81,7 @@
     action={url.registrationAction}
     method="post"
     bind:this={htmlFormElement}
+    use:describeFieldsByTheirErrors
   >
     <Field.Group>
       <UserProfileFormFields

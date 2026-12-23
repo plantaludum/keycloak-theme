@@ -2,8 +2,8 @@
   import Template from './Template.svelte';
   import UserProfileFormFields from '@keycloakify/svelte/login/components/UserProfileFormFields.svelte';
   import type { KcContext } from 'keycloakify/login/KcContext';
-  import type { ClassKey } from 'keycloakify/login/lib/kcClsx';
   import { untrack, type Component } from 'svelte';
+  import { classes } from './classes';
   import { useI18n } from './i18n';
 
   const { kcContext }: { kcContext: KcContext } = $props();
@@ -12,7 +12,6 @@
     kcContext: untrack(() => kcContext),
   });
 
-  const classes = {} satisfies { [key in ClassKey]?: string };
   const doMakeUserConfirmPassword = true;
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -22,6 +21,14 @@
         return import('./pages/Login.svelte');
       case 'register.ftl':
         return import('./pages/Register.svelte');
+      case 'login-update-profile.ftl':
+        return import('./pages/LoginUpdateProfile.svelte');
+      case 'login-update-password.ftl':
+        return import('./pages/LoginUpdatePassword.svelte');
+      case 'delete-account-confirm.ftl':
+        return import('./pages/DeleteAccountConfirm.svelte');
+      case 'info.ftl':
+        return import('./pages/Info.svelte');
       default:
         return import('@keycloakify/svelte/login/DefaultPage.svelte');
     }

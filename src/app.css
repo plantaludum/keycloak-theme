@@ -1,80 +1,60 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn-svelte/tailwind.css';
-@import '@fontsource-variable/inter';
+@import '@fontsource-variable/open-sans';
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.153 0.006 107.1);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.153 0.006 107.1);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.153 0.006 107.1);
-  --primary: oklch(0.527 0.154 150.069);
-  --primary-foreground: oklch(0.982 0.018 155.826);
-  --secondary: oklch(0.967 0.001 286.375);
-  --secondary-foreground: oklch(0.21 0.006 285.885);
-  --muted: oklch(0.966 0.005 106.5);
-  --muted-foreground: oklch(0.58 0.031 107.3);
-  --accent: oklch(0.966 0.005 106.5);
-  --accent-foreground: oklch(0.228 0.013 107.4);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.93 0.007 106.5);
-  --input: oklch(0.93 0.007 106.5);
-  --ring: oklch(0.737 0.021 106.9);
-  --chart-1: oklch(0.88 0.011 106.6);
-  --chart-2: oklch(0.58 0.031 107.3);
-  --chart-3: oklch(0.466 0.025 107.3);
-  --chart-4: oklch(0.394 0.023 107.4);
-  --chart-5: oklch(0.286 0.016 107.4);
+  /* Every color is copied from the Material 3 scheme of the mobile app, standard contrast:
+     shared/src/commonMain/kotlin/org/plantaludum/mobileapp/core/ui/theme/Color.kt in the `mobile`
+     repository. The comment of each value names its Material role. Update both together. */
+  --background: #f9faef; /* surface */
+  --foreground: #1a1c16; /* onSurface */
+  --card: #f9faef; /* surface */
+  --card-foreground: #1a1c16; /* onSurface */
+  --popover: #eeefe3; /* surfaceContainer */
+  --popover-foreground: #1a1c16; /* onSurface */
+  --primary: #4c662b; /* primary */
+  --primary-foreground: #ffffff; /* onPrimary */
+  --secondary: #ffe08b; /* secondaryContainer */
+  --secondary-foreground: #584400; /* onSecondaryContainer */
+  --muted: #eeefe3; /* surfaceContainer */
+  --muted-foreground: #44483d; /* onSurfaceVariant */
+  --accent: #e2e3d8; /* surfaceContainerHighest */
+  --accent-foreground: #1a1c16; /* onSurface */
+  --destructive: #ba1a1a; /* error */
+  --destructive-foreground: #ffffff; /* onError */
+  --border: #c5c8ba; /* outlineVariant */
+  --input: #75796c; /* outline */
+  --ring: #4c662b; /* primary */
   --radius: 0.625rem;
-  --sidebar: oklch(0.988 0.003 106.5);
-  --sidebar-foreground: oklch(0.153 0.006 107.1);
-  --sidebar-primary: oklch(0.627 0.194 149.214);
-  --sidebar-primary-foreground: oklch(0.982 0.018 155.826);
-  --sidebar-accent: oklch(0.966 0.005 106.5);
-  --sidebar-accent-foreground: oklch(0.228 0.013 107.4);
-  --sidebar-border: oklch(0.93 0.007 106.5);
-  --sidebar-ring: oklch(0.737 0.021 106.9);
 }
 
 .dark {
-  --background: oklch(0.153 0.006 107.1);
-  --foreground: oklch(0.988 0.003 106.5);
-  --card: oklch(0.228 0.013 107.4);
-  --card-foreground: oklch(0.988 0.003 106.5);
-  --popover: oklch(0.228 0.013 107.4);
-  --popover-foreground: oklch(0.988 0.003 106.5);
-  --primary: oklch(0.448 0.119 151.328);
-  --primary-foreground: oklch(0.982 0.018 155.826);
-  --secondary: oklch(0.274 0.006 286.033);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.286 0.016 107.4);
-  --muted-foreground: oklch(0.737 0.021 106.9);
-  --accent: oklch(0.286 0.016 107.4);
-  --accent-foreground: oklch(0.988 0.003 106.5);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.58 0.031 107.3);
-  --chart-1: oklch(0.88 0.011 106.6);
-  --chart-2: oklch(0.58 0.031 107.3);
-  --chart-3: oklch(0.466 0.025 107.3);
-  --chart-4: oklch(0.394 0.023 107.4);
-  --chart-5: oklch(0.286 0.016 107.4);
-  --sidebar: oklch(0.228 0.013 107.4);
-  --sidebar-foreground: oklch(0.988 0.003 106.5);
-  --sidebar-primary: oklch(0.723 0.219 149.579);
-  --sidebar-primary-foreground: oklch(0.982 0.018 155.826);
-  --sidebar-accent: oklch(0.286 0.016 107.4);
-  --sidebar-accent-foreground: oklch(0.988 0.003 106.5);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.58 0.031 107.3);
+  --background: #12140e; /* surface */
+  --foreground: #e2e3d8; /* onSurface */
+  --card: #12140e; /* surface */
+  --card-foreground: #e2e3d8; /* onSurface */
+  --popover: #1e201a; /* surfaceContainer */
+  --popover-foreground: #e2e3d8; /* onSurface */
+  --primary: #b2d189; /* primary */
+  --primary-foreground: #203601; /* onPrimary */
+  --secondary: #584400; /* secondaryContainer */
+  --secondary-foreground: #ffe08b; /* onSecondaryContainer */
+  --muted: #1e201a; /* surfaceContainer */
+  --muted-foreground: #c5c8ba; /* onSurfaceVariant */
+  --accent: #33362e; /* surfaceContainerHighest */
+  --accent-foreground: #e2e3d8; /* onSurface */
+  --destructive: #ffb4ab; /* error */
+  --destructive-foreground: #690005; /* onError */
+  --border: #44483d; /* outlineVariant */
+  --input: #8f9285; /* outline */
+  --ring: #b2d189; /* primary */
 }
 
 @theme inline {
+  --font-sans: 'Open Sans Variable', ui-sans-serif, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -94,22 +74,10 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
 }
 
 @layer base {
@@ -122,4 +90,57 @@
   html {
     @apply font-sans;
   }
+  a:focus-visible {
+    @apply outline-ring rounded-sm outline-2 outline-offset-2;
+  }
+
+  /* The default pages of Keycloakify render these elements without a class key, so the class map of
+     src/login/classes.ts cannot reach them. The rules are in the base layer, which means that a
+     utility class set by one of our own pages always wins. */
+  #kc-content a:not([class]),
+  #kc-info a:not([class]) {
+    @apply text-primary font-medium underline-offset-4 hover:underline;
+  }
+  #kc-content p:not([class]),
+  #kc-content p.instruction,
+  #kc-content p.delete-account-text {
+    @apply text-sm not-last:mb-4;
+  }
+  #kc-content ul:not([class]),
+  #kc-content ol:not([class]) {
+    @apply text-muted-foreground mb-4 list-disc pl-5 text-sm;
+  }
+  #kc-content .checkbox label {
+    @apply flex items-center gap-2 text-sm;
+  }
+  #kc-content input[type='checkbox']:not([class]),
+  #kc-content input[type='radio']:not([class]) {
+    @apply accent-primary size-4;
+  }
+  #kc-content form + #kc-info-message {
+    @apply mt-4;
+  }
+  #kc-info {
+    @apply text-muted-foreground text-center text-sm;
+  }
+}
+
+/* The icons of the password reveal button that Keycloakify renders: it sets a class on an empty
+   <i>, so the icon is a mask painted with the text color. The shapes are the Lucide icons "eye" and
+   "eye-off", the ones of src/lib/components/password-input.svelte. */
+@utility icon-eye {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+@utility icon-eye-off {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49'/%3E%3Cpath d='M14.084 14.158a3 3 0 0 1-4.242-4.242'/%3E%3Cpath d='M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143'/%3E%3Cpath d='m2 2 20 20'/%3E%3C/svg%3E")
+    center / contain no-repeat;
 }

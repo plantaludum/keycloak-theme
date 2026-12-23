@@ -129,6 +129,7 @@
                   autofocus
                   autocomplete="username"
                   aria-invalid={hasError}
+                  aria-describedby={hasError ? 'input-error' : undefined}
                 />
                 {#if hasError}
                   <Field.Error
@@ -150,6 +151,7 @@
                 name="password"
                 autocomplete="current-password"
                 aria-invalid={hasError}
+                aria-describedby={hasError ? 'input-error' : undefined}
                 showPasswordLabel={msgStr('showPassword')}
                 hidePasswordLabel={msgStr('hidePassword')}
               />
