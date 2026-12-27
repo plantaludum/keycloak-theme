@@ -20,7 +20,7 @@
     "@fontsource-variable/open-sans": "^5.3.1",
     "@internationalized/date": "^3.12.2",
     "@keycloakify/svelte": "^1.0.0",
-    "@lucide/svelte": "^1.18.0",
+    "@lucide/svelte": "^1.96.0",
     "@storybook/addon-docs": "^10.4.2",
     "@storybook/addon-svelte-csf": "5.1.2",
     "@storybook/svelte": "^10.4.2",
