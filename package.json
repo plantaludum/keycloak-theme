@@ -24,7 +24,7 @@
     "@storybook/addon-svelte-csf": "5.1.2",
     "@storybook/svelte": "^10.4.2",
     "@storybook/svelte-vite": "^10.4.2",
-    "@sveltejs/vite-plugin-svelte": "^7.1.2",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "@tsconfig/svelte": "^5.0.8",
     "@types/eslint": "^9.6.1",
     "dompurify": "^3.4.8",
