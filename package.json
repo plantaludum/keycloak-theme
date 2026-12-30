@@ -17,7 +17,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@keycloakify/svelte": "^1.0.0",
+    "@keycloakify/svelte": "^2.0.2",
     "@lucide/svelte": "^1.18.0",
     "@plantaludum/ui": "^0.1.0",
     "@storybook/addon-docs": "^10.4.2",
