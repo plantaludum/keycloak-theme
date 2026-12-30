@@ -4,8 +4,8 @@
   import { useState } from '@keycloakify/svelte/tools/useState';
   import { getKcClsx } from 'keycloakify/login/lib/kcClsx';
   import type { Component } from 'svelte';
-  import * as Field from '$lib/components/ui/field/index.js';
-  import { Button } from '$lib/components/ui/button/index.js';
+  import { Button } from '@plantaludum/ui/button';
+  import * as Field from '@plantaludum/ui/field';
   import { describeFieldsByTheirErrors } from '../field-errors';
   import type { I18n } from '../i18n';
   import type { KcContext } from '../KcContext';

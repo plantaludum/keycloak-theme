@@ -11,13 +11,18 @@ The screens people use to sign in, register, edit their profile, change their
 password or delete their Plantaludum account.
 
 The theme uses [Keycloakify](https://docs.keycloakify.dev/), Svelte,
-shadcn-svelte and Tailwind CSS.
+Tailwind CSS and `@plantaludum/ui`, the component library of the
+[web app](https://github.com/plantaludum/web).
 
 ## Preview locally
 
-With Node.js 24 (see [.nvmrc](.nvmrc)) and npm installed, run:
+You need Node.js 24 (see [.nvmrc](.nvmrc)), npm, and a GitHub token that can
+read the package `@plantaludum/ui`: GitHub Packages asks for one on every
+install. Create a [classic token](https://github.com/settings/tokens) with the
+`read:packages` scope, then run:
 
 ```sh
+export GITHUB_PACKAGES_TOKEN=<your token>
 npm ci
 npm run storybook
 ```

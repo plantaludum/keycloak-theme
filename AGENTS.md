@@ -4,8 +4,8 @@
 
 This repository is the Keycloak theme of Plantaludum: the pages that the authentication server shows
 to sign in, register and manage an account. It is built with
-[Keycloakify](https://docs.keycloakify.dev/) 11, Svelte 5 (`@keycloakify/svelte`), shadcn-svelte and
-Tailwind 4. The build produces a `.jar` file that Keycloak loads as the login theme
+[Keycloakify](https://docs.keycloakify.dev/) 11, Svelte 5 (`@keycloakify/svelte`), the component
+library `@plantaludum/ui` and Tailwind 4. The build produces a `.jar` file that Keycloak loads as the login theme
 `keycloak-plantaludum-theme`.
 
 ## Specs and Changes
@@ -32,8 +32,8 @@ this one. `openspec/config.yaml` points to it, so `openspec` commands run from h
 | `src/login/color-scheme.svelte.ts`                  | The light or dark state, used by the button.                                                                             |
 | `public/keycloak-theme/login/early-color-scheme.js` | Sets the colors before the first paint. Shares its storage key with the module above.                                    |
 | `src/login/field-errors.ts`                         | Ties the errors of the profile fields to their fields for screen readers.                                                |
-| `src/app.css`                                       | The color tokens, the font, and the rules for the elements that the default pages render without a class key.            |
-| `src/lib/components/ui/`                            | shadcn-svelte components. `src/lib/components/` holds the components built from them.                                    |
+| `src/app.css`                                       | The import of the library theme, and the rules for the markup that Keycloakify renders.                                  |
+| `src/login/components/`                             | The components that only these pages need, built from those of the library.                                              |
 | `src/login/KcPageStory.svelte`, `.storybook/`       | Storybook: mock context, language and color switches of the toolbar.                                                     |
 
 Generated files, never edited by hand: `src/kc.gen.ts` and `src/kc.gen.svelte` (written by
@@ -43,14 +43,19 @@ Keycloakify), `dist/`, `dist_keycloak/` and `storybook-static/`.
 
 - **Read the Keycloakify documentation first.** Consult <https://docs.keycloakify.dev/> before you
   edit the theme: the page, the i18n builder and the build have rules that the code does not show.
-- **Components and colors.** Build the markup with the shadcn-svelte components of `src/lib` and
-  the color tokens of `src/app.css` (`bg-primary`, `text-muted-foreground`, ...). Never write a raw
-  color in a page. Add a component with `npx shadcn-svelte@latest add <name>`.
-- **Colors and font come from the mobile app.** Each token of `src/app.css` is copied from
-  `shared/src/commonMain/kotlin/org/plantaludum/mobileapp/core/ui/theme/Color.kt` of the `mobile`
-  repository (standard contrast), and its comment names the Material role. When `Color.kt` changes,
-  update `src/app.css` in the same change, and report a difference you notice. The font is Open
-  Sans, bundled with the theme: no page loads anything from another site.
+- **Components.** Build the markup with the components of `@plantaludum/ui`, one entry point per
+  component (`import { Button } from '@plantaludum/ui/button'`). Its source is `packages/ui` of the
+  `web` repository. Never copy a component here: when the library lacks something, report it. Before
+  you use a component for the first time, add it to `@source` in `src/app.css`, with the components
+  it is built from. Without it, the component is shown without its styles.
+- **Colors and font.** They come from the theme of the library, like those of the web app. Use its
+  tokens (`bg-primary`, `text-muted-foreground`, ...) and never write a raw color. The font is
+  bundled with the theme: no page loads anything from another site.
+- **Library updates.** After an update of `@plantaludum/ui`, compare what this repository repeats
+  because Keycloakify renders its own markup: `inputClass` and `labelClass` in
+  `src/login/classes.ts` with `input.svelte` and `label.svelte`, the `error-with-icon` utility of
+  `src/app.css` with `field-error.svelte`, and the button of `DeleteAccountConfirm.svelte` with the
+  `default` variant of the button. Then compare the login page with the "Forgot password" page.
 - **Contrast.** Every text has a contrast of 4.5:1 or more with its background, in light and in
   dark, hover included.
 - **Texts.** Every text goes through the i18n (`msg`, `msgStr`), in English and in French, the
@@ -73,6 +78,11 @@ Keycloakify), `dist/`, `dist_keycloak/` and `storybook-static/`.
 - **Comments.** Load the `writing-code-comments` skill before you add or edit a code comment.
 
 ## Commands
+
+`@plantaludum/ui` is on GitHub Packages, which asks for a token even to read. Set
+`GITHUB_PACKAGES_TOKEN` to a GitHub token (classic, `read:packages`) before a command that installs
+the dependencies. `.npmrc` reads the variable: never write the token in a file. An agent asks for it
+through a private prompt, never in the chat.
 
 ```bash
 npm install                    # dependencies

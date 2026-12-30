@@ -1,94 +1,13 @@
-@import 'tailwindcss';
-@import 'tw-animate-css';
-@import 'shadcn-svelte/tailwind.css';
-@import '@fontsource-variable/open-sans';
+@import '@plantaludum/ui/theme.css';
+/* Only the components in use, with those they are built from: the classes of the whole library would
+   triple the stylesheet. A component missing from this list is shown without its styles. */
+@source '../node_modules/@plantaludum/ui/dist/src/components/ui/{alert,button,card,checkbox,dropdown-menu,field,input,input-group,label,separator}';
 
-@custom-variant dark (&:is(.dark *));
-
-:root {
-  /* Every color is copied from the Material 3 scheme of the mobile app, standard contrast:
-     shared/src/commonMain/kotlin/org/plantaludum/mobileapp/core/ui/theme/Color.kt in the `mobile`
-     repository. The comment of each value names its Material role. Update both together. */
-  --background: #f9faef; /* surface */
-  --foreground: #1a1c16; /* onSurface */
-  --card: #f9faef; /* surface */
-  --card-foreground: #1a1c16; /* onSurface */
-  --popover: #eeefe3; /* surfaceContainer */
-  --popover-foreground: #1a1c16; /* onSurface */
-  --primary: #4c662b; /* primary */
-  --primary-foreground: #ffffff; /* onPrimary */
-  --secondary: #ffe08b; /* secondaryContainer */
-  --secondary-foreground: #584400; /* onSecondaryContainer */
-  --muted: #eeefe3; /* surfaceContainer */
-  --muted-foreground: #44483d; /* onSurfaceVariant */
-  --accent: #e2e3d8; /* surfaceContainerHighest */
-  --accent-foreground: #1a1c16; /* onSurface */
-  --destructive: #ba1a1a; /* error */
-  --destructive-foreground: #ffffff; /* onError */
-  --border: #c5c8ba; /* outlineVariant */
-  --input: #75796c; /* outline */
-  --ring: #4c662b; /* primary */
-  --radius: 0.625rem;
-}
-
-.dark {
-  --background: #12140e; /* surface */
-  --foreground: #e2e3d8; /* onSurface */
-  --card: #12140e; /* surface */
-  --card-foreground: #e2e3d8; /* onSurface */
-  --popover: #1e201a; /* surfaceContainer */
-  --popover-foreground: #e2e3d8; /* onSurface */
-  --primary: #b2d189; /* primary */
-  --primary-foreground: #203601; /* onPrimary */
-  --secondary: #584400; /* secondaryContainer */
-  --secondary-foreground: #ffe08b; /* onSecondaryContainer */
-  --muted: #1e201a; /* surfaceContainer */
-  --muted-foreground: #c5c8ba; /* onSurfaceVariant */
-  --accent: #33362e; /* surfaceContainerHighest */
-  --accent-foreground: #e2e3d8; /* onSurface */
-  --destructive: #ffb4ab; /* error */
-  --destructive-foreground: #690005; /* onError */
-  --border: #44483d; /* outlineVariant */
-  --input: #8f9285; /* outline */
-  --ring: #b2d189; /* primary */
-}
-
-@theme inline {
-  --font-sans: 'Open Sans Variable', ui-sans-serif, system-ui, sans-serif;
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-}
-
+/* The colors, the font and the text styles are those of the library. This file only holds what the
+   markup of Keycloakify needs. */
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
   body {
-    @apply bg-background text-foreground p-0! mb-0!;
-  }
-  html {
-    @apply font-sans;
+    @apply p-0! mb-0!;
   }
   a:focus-visible {
     @apply outline-ring rounded-sm outline-2 outline-offset-2;
@@ -127,7 +46,7 @@
 
 /* The icons of the password reveal button that Keycloakify renders: it sets a class on an empty
    <i>, so the icon is a mask painted with the text color. The shapes are the Lucide icons "eye" and
-   "eye-off", the ones of src/lib/components/password-input.svelte. */
+   "eye-off", the ones of src/login/components/PasswordInput.svelte. */
 @utility icon-eye {
   display: inline-block;
   width: 1rem;
@@ -143,4 +62,25 @@
   background-color: currentColor;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49'/%3E%3Cpath d='M14.084 14.158a3 3 0 0 1-4.242-4.242'/%3E%3Cpath d='M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143'/%3E%3Cpath d='m2 2 20 20'/%3E%3C/svg%3E")
     center / contain no-repeat;
+}
+
+/* The error messages that Keycloakify renders, with the icon of `Field.Error` of the library: the
+   Lucide icon "circle-alert". A field with several errors holds text nodes and <br>, which a flex
+   container would lay out side by side, so the icon is positioned in the padding instead. A
+   pseudo-element without text is not announced by a screen reader. */
+@utility error-with-icon {
+  display: block;
+  position: relative;
+  padding-inline-start: 1.375rem;
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0.125rem;
+    inset-inline-start: 0;
+    width: 1rem;
+    height: 1rem;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='12' x2='12' y1='8' y2='12'/%3E%3Cline x1='12' x2='12.01' y1='16' y2='16'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
 }

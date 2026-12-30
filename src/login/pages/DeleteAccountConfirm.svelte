@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { PageProps } from '@keycloakify/svelte/login/pages/PageProps';
   import TriangleAlertIcon from '@lucide/svelte/icons/triangle-alert';
-  import * as Alert from '$lib/components/ui/alert/index.js';
-  import { Button } from '$lib/components/ui/button/index.js';
+  import * as Alert from '@plantaludum/ui/alert';
+  import { Button } from '@plantaludum/ui/button';
   import type { I18n } from '../i18n';
   import type { KcContext } from '../KcContext';
 
@@ -55,11 +55,13 @@
       class="flex flex-col gap-2"
     >
       <!-- Filled with the error color. The `destructive` variant of the button is only tinted,
-           which is too light for the one action of this page that cannot be undone. -->
+           which is too light for the one action of this page that cannot be undone. The bottom
+           border is mixed here because `destructive-border` is made for that tinted variant, and is
+           lighter than the fill. -->
       <Button
         type="submit"
         size="lg"
-        class="bg-destructive text-destructive-foreground hover:bg-destructive/90 focus-visible:border-destructive focus-visible:ring-destructive/40 w-full"
+        class="bg-destructive text-destructive-foreground hover:bg-destructive/90 active:bg-destructive/90 focus-visible:ring-destructive/50 w-full border-b-[color:color-mix(in_oklab,var(--destructive),black_35%)] focus-visible:shadow-[inset_0_0_0_1px_var(--destructive)]"
       >
         {msgStr('doConfirmDelete')}
       </Button>

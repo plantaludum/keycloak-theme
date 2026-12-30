@@ -3,12 +3,11 @@
   import { useState } from '@keycloakify/svelte/tools/useState';
   import { kcSanitize } from 'keycloakify/lib/kcSanitize';
   import { untrack } from 'svelte';
-  import * as Field from '$lib/components/ui/field/index.js';
-  import { Button, buttonVariants } from '$lib/components/ui/button/index.js';
-  import { Input } from '$lib/components/ui/input/index.js';
-  import { Checkbox } from '$lib/components/ui/checkbox/index.js';
-  import PasswordInput from '$lib/components/password-input.svelte';
-  import { cn } from '$lib/utils.js';
+  import { Button } from '@plantaludum/ui/button';
+  import { Checkbox } from '@plantaludum/ui/checkbox';
+  import * as Field from '@plantaludum/ui/field';
+  import { Input } from '@plantaludum/ui/input';
+  import PasswordInput from '../components/PasswordInput.svelte';
   import type { I18n } from '../i18n';
   import type { KcContext } from '../KcContext';
 
@@ -72,16 +71,18 @@
         id="kc-social-providers"
         class="mt-6"
       >
-        <Field.Separator>
+        <!-- The library paints the text on the page background, and this one is on a card. -->
+        <Field.Separator class="*:data-[slot=field-separator-content]:bg-card">
           {@render msg('identity-provider-login-label')()}
         </Field.Separator>
-        <ul class={cn('mt-4 flex flex-col gap-2', providers.length > 3 && 'grid grid-cols-2')}>
+        <ul class={['mt-4 gap-2', providers.length > 3 ? 'grid grid-cols-2' : 'flex flex-col']}>
           {#each providers as p (p.providerId)}
             <li class="contents">
-              <a
+              <Button
                 id={`social-${p.alias}`}
                 href={p.loginUrl}
-                class={cn(buttonVariants({ variant: 'outline' }), 'w-full justify-center gap-2')}
+                variant="outline"
+                class="w-full px-2"
               >
                 {#if p.iconClasses}
                   <i
@@ -90,7 +91,7 @@
                   ></i>
                 {/if}
                 <span class="truncate">{@html kcSanitize(p.displayName)}</span>
-              </a>
+              </Button>
             </li>
           {/each}
         </ul>

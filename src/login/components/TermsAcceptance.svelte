@@ -1,10 +1,10 @@
 <script lang="ts">
   import { kcSanitize } from 'keycloakify/lib/kcSanitize';
   import type { Readable } from 'svelte/store';
-  import * as Field from '$lib/components/ui/field/index.js';
-  import { Checkbox } from '$lib/components/ui/checkbox/index.js';
-  import type { I18n } from '../../login/i18n';
-  import type { KcContext } from '../../login/KcContext';
+  import { Checkbox } from '@plantaludum/ui/checkbox';
+  import * as Field from '@plantaludum/ui/field';
+  import type { I18n } from '../i18n';
+  import type { KcContext } from '../KcContext';
 
   type Props = {
     i18n: Readable<I18n>;
@@ -42,6 +42,7 @@
       checked={areTermsAccepted}
       onCheckedChange={(value) => onAreTermsAcceptedValueChange(value === true)}
       aria-invalid={hasError}
+      aria-describedby={hasError ? 'input-error-terms-accepted' : undefined}
     />
     <Field.Label
       for="termsAccepted"
@@ -52,10 +53,9 @@
   </Field.Field>
 
   {#if hasError}
-    <span
+    <Field.Error
       id="input-error-terms-accepted"
-      class="text-destructive text-sm"
-      aria-live="polite">{@html kcSanitize(messagesPerField.get('termsAccepted'))}</span
+      aria-live="polite">{@html kcSanitize(messagesPerField.get('termsAccepted'))}</Field.Error
     >
   {/if}
 </div>

@@ -13,10 +13,10 @@
   import CircleXIcon from '@lucide/svelte/icons/circle-x';
   import TriangleAlertIcon from '@lucide/svelte/icons/triangle-alert';
   import InfoIcon from '@lucide/svelte/icons/info';
-  import * as Card from '$lib/components/ui/card/index.js';
-  import * as Alert from '$lib/components/ui/alert/index.js';
-  import * as DropdownMenu from '$lib/components/ui/dropdown-menu/index.js';
-  import { Button, buttonVariants } from '$lib/components/ui/button/index.js';
+  import * as Alert from '@plantaludum/ui/alert';
+  import { Button } from '@plantaludum/ui/button';
+  import * as Card from '@plantaludum/ui/card';
+  import * as DropdownMenu from '@plantaludum/ui/dropdown-menu';
   import { colorScheme } from './color-scheme.svelte';
   import type { I18n } from './i18n';
   import type { KcContext } from './KcContext';
@@ -93,7 +93,7 @@
 {/snippet}
 
 {#if $isReadyToRender}
-  <div class="bg-card sm:bg-muted flex min-h-svh flex-col items-center justify-center gap-6 p-4 sm:p-6">
+  <div class="bg-card sm:bg-background flex min-h-svh flex-col items-center justify-center gap-6 p-4 sm:p-6">
     <div class="flex w-full max-w-sm flex-col gap-6">
       <div
         id="kc-header"
@@ -116,11 +116,18 @@
                   id="kc-current-locale-link"
                   tabindex={1}
                   aria-label={msgStr('languages')}
-                  class={buttonVariants({ variant: 'ghost', size: 'sm' })}
                 >
-                  <GlobeIcon />
-                  {currentLanguage.label}
-                  <ChevronDownIcon class="text-muted-foreground" />
+                  {#snippet child({ props })}
+                    <Button
+                      {...props}
+                      variant="ghost"
+                      size="sm"
+                    >
+                      <GlobeIcon />
+                      {currentLanguage.label}
+                      <ChevronDownIcon class="text-muted-foreground" />
+                    </Button>
+                  {/snippet}
                 </DropdownMenu.Trigger>
                 <DropdownMenu.Content
                   id="language-switch1"

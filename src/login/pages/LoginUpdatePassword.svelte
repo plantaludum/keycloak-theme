@@ -1,10 +1,10 @@
 <script lang="ts">
   import type { PageProps } from '@keycloakify/svelte/login/pages/PageProps';
   import { kcSanitize } from 'keycloakify/lib/kcSanitize';
-  import * as Field from '$lib/components/ui/field/index.js';
-  import { Button } from '$lib/components/ui/button/index.js';
-  import { Checkbox } from '$lib/components/ui/checkbox/index.js';
-  import PasswordInput from '$lib/components/password-input.svelte';
+  import { Button } from '@plantaludum/ui/button';
+  import { Checkbox } from '@plantaludum/ui/checkbox';
+  import * as Field from '@plantaludum/ui/field';
+  import PasswordInput from '../components/PasswordInput.svelte';
   import type { I18n } from '../i18n';
   import type { KcContext } from '../KcContext';
 
